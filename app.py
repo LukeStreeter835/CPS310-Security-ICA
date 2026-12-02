@@ -7,12 +7,8 @@ from storage import save_registration
 
 
 def log_registration(email: str, password: str) -> None:
-    """Record a registration attempt.
-
-    SECURITY/PRIVACY NOTE: This intentionally exposes sensitive data
-    for the classroom security review.
-    """
-    print(f"REGISTRATION email={email} password={password}")
+    """Record a registration attempt without exposing the password."""
+    print(f"REGISTRATION email={email}")
 
 
 def display_events(events: list[dict]) -> None:
@@ -49,7 +45,6 @@ def main() -> None:
         email=email,
         event_name=event["name"],
         seats=seats,
-        check_in_code=check_in_code,
     )
 
     save_registration(registration)
